@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum TransactionType {
+  INCOME
+  EXPENSE
+}
+
+model Transaction {
+  id          String          @id @default(cuid())
+  title       String
+  amount      Decimal         @db.Decimal(12, 2)
+  type        TransactionType
+  category    String
+  occurredAt  DateTime        @default(now()) @map("occurred_at")
+  note        String?
+  createdAt   DateTime        @default(now()) @map("created_at")
+  updatedAt   DateTime        @updatedAt @map("updated_at")
+
+  @@index([occurredAt])
+  @@index([type, category])
+  @@map("transactions")
+}
+
+model Budget {
+  id        String   @id @default(cuid())
+  category  String   @unique
+  limit     Decimal  @db.Decimal(12, 2)
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("budgets")
+}

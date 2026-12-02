@@ -66,4 +66,3 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md). Please keep secrets and private financi
 ## License
 
 MIT. See [LICENSE](LICENSE).
-
