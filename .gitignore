@@ -11,3 +11,4 @@ playwright-report/
 test-results/
 AGENTS.md
 generated/
+.netlify/
